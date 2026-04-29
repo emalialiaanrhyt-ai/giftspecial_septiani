@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Sayangku - Septiani Nursaadah, S.Pd</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            overflow-x: hidden;
+            background: #000;
+            position: relative;
+            transition: background 2s ease;
+        }
+
+        /* --- 1. INTRO BUNGA MEKAR (Optimal HP) --- */
+        #flower-intro {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            z-index: 100;
+            background: #000;
+            padding-bottom: 50px;
+        }
+
+        .night-flower { transform: scale(0.8); } /* Skala lebih kecil untuk layar ramping */
+        
+        .stem {
+            width: 8px; height: 0;
+            background: linear-gradient(to top, #132c14, #2d5a27);
+            border-radius: 10px;
+            animation: growStem 5s forwards cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes growStem { to { height: 300px; } }
+
+        .branch {
+            position: absolute; width: 6px; height: 0;
+            background: #2d5a27; transform-origin: bottom;
+        }
+        .b-left { left: 4px; bottom: 80px; transform: rotate(-40deg); animation: growBranch 3s 2s forwards; }
+        .b-right { right: 4px; bottom: 140px; transform: rotate(40deg); animation: growBranch 3s 3s forwards; }
+        
+        @keyframes growBranch { to { height: 100px; } }
+
+        .flower-head {
+            position: absolute; top: -35px; left: 50%;
+            transform: translateX(-50%) scale(0);
+            width: 90px; height: 90px;
+        }
+        .f-main { animation: bloom 2.5s 4.5s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .f-sub { animation: bloom 2s 5.5s forwards ease-out; top: -25px; }
+
+        @keyframes bloom { to { transform: translateX(-50%) scale(1.1); } }
+
+        .petal {
+            position: absolute; width: 40px; height: 70px;
+            background: rgba(135, 206, 250, 0.85);
+            border-radius: 50% 50% 20% 20%;
+            box-shadow: 0 0 20px rgba(0, 191, 255, 0.5);
+            transform-origin: bottom center; bottom: 10px; left: 25px;
+        }
+        .petal:nth-child(1) { transform: rotate(-50deg); }
+        .petal:nth-child(2) { transform: rotate(0deg); }
+        .petal:nth-child(3) { transform: rotate(50deg); }
+
+        .flower-center {
+            position: absolute; width: 20px; height: 20px;
+            background: #fff; border-radius: 50%; top: 55%; left: 50%;
+            transform: translate(-50%, -50%); box-shadow: 0 0 15px #fff; z-index: 10;
+        }
+
+        /* --- 2. AMPLOP PINK --- */
+        #envContainer {
+            position: absolute; z-index: 10; display: none;
+            animation: fadeIn 1.5s forwards;
+        }
+
+        .envelope-wrapper {
+            position: relative; cursor: pointer;
+            animation: floatUpDown 3s ease-in-out infinite;
+        }
+
+        @keyframes floatUpDown {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .envelope {
+            position: relative; width: 280px; height: 180px;
+            background: #ff85a2; border-radius: 0 0 15px 15px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .envelope::before {
+            content: ''; position: absolute; inset: 0; z-index: 2;
+            border-top: 90px solid transparent; border-left: 140px solid #ffb3c1;
+            border-right: 140px solid #ffb3c1; border-bottom: 90px solid #ff85a2;
+            border-radius: 0 0 15px 15px;
+        }
+
+        .flap {
+            position: absolute; top: 0; width: 0; height: 0;
+            border-left: 140px solid transparent; border-right: 140px solid transparent;
+            border-top: 100px solid #ff4d6d; transform-origin: top;
+            transition: 0.8s ease-in-out; z-index: 3;
+        }
+
+        .envelope-wrapper.open .flap { transform: rotateX(180deg); z-index: 1; }
+        .envelope-wrapper.open { transform: scale(0); opacity: 0; transition: 0.8s; }
+
+        /* --- 3. KONTEN KHUSUS HP --- */
+        .overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(10px); z-index: 5; opacity: 0; transition: 2s;
+        }
+
+        body.ready .overlay { opacity: 1; }
+        .overlay.hide { backdrop-filter: blur(5px); background: rgba(0,0,0,0.2); }
+
+        #mainContent {
+            display: none; width: 90%; flex-direction: column; 
+            align-items: center; gap: 20px; z-index: 6; 
+            overflow-y: auto; max-height: 95vh; padding: 20px 0;
+        }
+
+        #mainContent.show { display: flex; animation: contentIn 1.5s forwards; }
+
+        @keyframes contentIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        .photo-card {
+            width: 240px; background: white;
+            padding: 8px 8px 35px 8px; box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+            border-radius: 5px;
+        }
+
+        .photo-card img { width: 100%; border: 1px solid #eee; display: block; }
+
+        .box-graduation {
+            width: 100%; padding: 30px 20px;
+            background: rgba(255, 240, 243, 0.95);
+            border-radius: 30px; text-align: center; 
+            box-shadow: 0 20px 40px rgba(255, 133, 162, 0.2);
+            border: 2px solid #ffb3c1;
+        }
+
+        h1 { font-size: 1.8rem; background: linear-gradient(45deg, #ff4d6d, #c9184a, #ff85a2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 900; }
+        .nama { font-size: 1.4rem; color: #590d22; margin: 8px 0; font-weight: 800; }
+        .pesan { font-size: 1rem; color: #800f2f; line-height: 1.6; margin: 10px 0; font-weight: 500; }
+
+        .quote-box {
+            font-style: italic; border-left: 5px solid #ff4d6d; padding: 10px;
+            background: rgba(255, 77, 109, 0.1); color: #c9184a; font-weight: 600;
+            border-radius: 0 10px 10px 0; font-size: 0.85rem; text-align: left;
+        }
+
+        .falling-flower { position: fixed; top: -50px; z-index: 10; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <audio id="myAudio" loop>
+        <source src="https://www.chosic.com/wp-content/uploads/2021/07/Rainy-Day-Background-Piano-Music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="flower-intro">
+        <div class="night-flower">
+            <div class="stem">
+                <div class="branch b-left"><div class="flower-head f-sub"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="flower-center"></div></div></div>
+                <div class="branch b-right"><div class="flower-head f-sub"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="flower-center"></div></div></div>
+                <div class="flower-head f-main"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="flower-center"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="blurOverlay"></div>
+
+    <div id="envContainer">
+        <div class="envelope-wrapper" id="envelope" onclick="openEnvelope()">
+            <div class="flap"></div>
+            <div class="envelope">
+                <div style="position: absolute; top: 60%; width: 100%; text-align: center; color: white; z-index: 4; font-weight: bold; font-size: 0.9rem; padding: 0 10px;">
+                    💝 Untuk Cintaku Septiani 💝<br>
+                    <small style="font-weight: normal; opacity: 0.9;">Klik Untuk Buka Sayang</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="mainContent">
+        <div class="photo-card">
+            <img src="picture.jpeg" alt="Septiani Nursaadah, S.Pd">
+        </div>
+        <div class="box-graduation">
+            <div style="font-size: 35px;">🧸💖</div>
+            <h1>Happy Graduation!</h1>
+            <p class="nama">Septiani Nursaadah, S.Pd</p>
+            <p class="pesan">
+                Selamat ya sayang atas gelarnya! Aku tahu betul betapa kerasnya kamu berjuang sampai titik ini. Melihatmu sukses hari ini adalah kebahagiaan terbesarku. <br><br>
+                Teruslah bersinar, aku akan selalu ada di sampingmu. <b>I love you so much!</b> 🌹✨
+            </p>
+            <div class="quote-box">
+                "Aku sangat bangga memilikimu. Kamu adalah bukti nyata bahwa mimpi dan cinta bisa berjalan beriringan."
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.onload = () => {
+            setTimeout(() => {
+                document.getElementById('flower-intro').style.transition = "2s";
+                document.getElementById('flower-intro').style.opacity = "0";
+                setTimeout(() => {
+                    document.getElementById('flower-intro').style.display = "none";
+                    document.body.style.background = "url('foto.jpeg') center/cover no-repeat fixed";
+                    document.body.classList.add('ready');
+                    document.getElementById('envContainer').style.display = "block";
+                }, 2000);
+            }, 8000); 
+        };
+
+        function openEnvelope() {
+            document.getElementById('myAudio').play();
+            document.getElementById('envelope').classList.add('open');
+            setTimeout(() => {
+                document.getElementById('blurOverlay').classList.add('hide');
+                document.getElementById('envContainer').style.display = 'none';
+                document.getElementById('mainContent').classList.add('show');
+                setInterval(createFlower, 400);
+            }, 1000);
+        }
+
+        function createFlower() {
+            const f = ['🌸', '💝', '💖', '🌹', '✨'];
+            const div = document.createElement('div');
+            div.className = 'falling-flower';
+            div.textContent = f[Math.floor(Math.random() * f.length)];
+            div.style.left = Math.random() * 100 + 'vw';
+            div.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            const dur = Math.random() * 3 + 4;
+            div.style.animationDuration = dur + 's';
+            document.body.appendChild(div);
+            setTimeout(() => div.remove(), dur * 1000);
+        }
+    </script>
+</body>
+</html>
